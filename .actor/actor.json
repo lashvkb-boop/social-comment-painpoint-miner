@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "social-comment-painpoint-miner",
+  "title": "Social Comment Pain-Point & Hook Miner",
+  "description": "Turn raw TikTok, YouTube, Instagram, Reddit, Xiaohongshu, or Douyin posts & comments JSON into structured buyer-intent leads, pain-point clusters, viral title hook stats, and optional BYOK LLM commercial briefs.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}

@@ -1,0 +1,112 @@
+{
+  "nicheTopic": "E-Invoice & Expense Automation",
+  "platform": "auto",
+  "posts": [
+    {
+      "id": "p_001",
+      "platform": "tiktok",
+      "title": "Stop spending 2 hours sorting 50 PDF invoices — 1-click offline batch script",
+      "likes": 1840,
+      "collects": 2410,
+      "comments": 196,
+      "shares": 310,
+      "plays": 42000,
+      "hashtags": ["productivity", "accounting", "automation"],
+      "url": "https://www.tiktok.com/@example/video/1001"
+    },
+    {
+      "id": "p_002",
+      "platform": "xiaohongshu",
+      "title": "财务告别加班！1分钟批量整理100张数电XML和PDF发票查重汇总",
+      "likes": 960,
+      "collects": 1680,
+      "comments": 142,
+      "shares": 185,
+      "plays": 21000,
+      "hashtags": ["电子发票", "财务办公", "效率工具"],
+      "url": "https://www.xiaohongshu.com/explore/2002"
+    },
+    {
+      "id": "p_003",
+      "platform": "youtube",
+      "title": "Free open-source Python + n8n workflow to rename receipts automatically",
+      "likes": 620,
+      "collects": 890,
+      "comments": 78,
+      "shares": 112,
+      "plays": 15400,
+      "hashtags": ["n8n", "python", "opensource"],
+      "url": "https://www.youtube.com/watch?v=example3003"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c_101",
+      "postId": "p_001",
+      "platform": "tiktok",
+      "author": "sarah_ops",
+      "text": "Where can I buy or download this tool? Manual copy-paste from PDFs is so annoying and breaks every month!",
+      "likes": 48,
+      "createTime": "2026-12-18T09:15:00Z"
+    },
+    {
+      "id": "c_102",
+      "postId": "p_001",
+      "platform": "tiktok",
+      "author": "dev_marco",
+      "text": "Does it work offline on Mac and export CSV/Excel without uploading private invoices to the cloud?",
+      "likes": 31,
+      "createTime": "2026-12-18T11:20:00Z"
+    },
+    {
+      "id": "c_103",
+      "postId": "p_002",
+      "platform": "xiaohongshu",
+      "author": "会计小林",
+      "text": "求链接！请问支持数电XML和PDF混合查重吗？之前手工核对重复报销差点被财务退单，太崩溃了",
+      "likes": 62,
+      "createTime": "2026-12-19T08:40:00Z"
+    },
+    {
+      "id": "c_104",
+      "postId": "p_002",
+      "platform": "xiaohongshu",
+      "author": "行政阿强",
+      "text": "请问怎么收费？有没有不需要开会员、可以A4拼版省纸打印的本地单机软件？",
+      "likes": 25,
+      "createTime": "2026-12-19T10:12:00Z"
+    },
+    {
+      "id": "c_105",
+      "postId": "p_003",
+      "platform": "youtube",
+      "author": "founder_dan",
+      "text": "This is a lifesaver! Do you have a GitHub template or n8n JSON workflow for Gmail attachment dedup?",
+      "likes": 19,
+      "createTime": "2026-12-20T14:05:00Z"
+    },
+    {
+      "id": "c_106",
+      "postId": "p_001",
+      "platform": "tiktok",
+      "author": "spam_dup_1",
+      "text": "Where can I buy or download this tool? Manual copy-paste from PDFs is so annoying and breaks every month!",
+      "likes": 1,
+      "createTime": "2026-12-20T15:00:00Z"
+    },
+    {
+      "id": "c_107",
+      "postId": "p_003",
+      "platform": "youtube",
+      "author": "casual_viewer",
+      "text": "Nice video quality!",
+      "likes": 2,
+      "createTime": "2026-12-20T16:30:00Z"
+    }
+  ],
+  "customKeywords": ["XML", "offline", "Mac", "n8n", "A4"],
+  "minIntentScore": 0,
+  "maxItems": 2000,
+  "deduplicateComments": true,
+  "enableLlmSynthesis": false
+}

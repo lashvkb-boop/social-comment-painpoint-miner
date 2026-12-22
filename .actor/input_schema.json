@@ -1,0 +1,152 @@
+{
+  "title": "Social Comment Pain-Point & Hook Miner Input",
+  "description": "Provide social media posts and/or comments (either inline JSON arrays or a public JSON dataset URL from any Apify scraper). Runs 100% deterministic bilingual (EN + ZH) taxonomy mining by default, with optional BYOK OpenAI-compatible LLM synthesis.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "nicheTopic": {
+      "title": "Niche / Product Topic",
+      "type": "string",
+      "description": "Optional label for the product niche or campaign (included in every output row and summary).",
+      "editor": "textfield",
+      "prefill": "E-Invoice & Expense Automation",
+      "default": "General Social Research"
+    },
+    "platform": {
+      "title": "Source Platform",
+      "type": "string",
+      "description": "Primary platform label for normalization and reporting.",
+      "editor": "select",
+      "enum": ["auto", "tiktok", "youtube", "instagram", "reddit", "xiaohongshu", "douyin", "other"],
+      "default": "auto"
+    },
+    "posts": {
+      "title": "Posts JSON Array",
+      "type": "array",
+      "description": "Array of social posts/videos (supports flexible field names such as title/text/caption, likes/diggCount, collects/saves, comments/commentCount, shares, plays, hashtags, url).",
+      "editor": "json",
+      "prefill": [
+        {
+          "id": "p_001",
+          "platform": "tiktok",
+          "title": "Stop spending 2 hours sorting 50 PDF invoices — 1-click offline batch script",
+          "likes": 1840,
+          "collects": 2410,
+          "comments": 196,
+          "shares": 310,
+          "plays": 42000,
+          "hashtags": ["productivity", "accounting", "automation"],
+          "url": "https://example.com/post/p_001"
+        },
+        {
+          "id": "p_002",
+          "platform": "xiaohongshu",
+          "title": "财务告别加班！1分钟批量整理100张数电XML和PDF发票查重汇总",
+          "likes": 960,
+          "collects": 1680,
+          "comments": 142,
+          "shares": 185,
+          "plays": 21000,
+          "hashtags": ["电子发票", "财务办公", "效率工具"],
+          "url": "https://example.com/post/p_002"
+        }
+      ]
+    },
+    "comments": {
+      "title": "Comments JSON Array",
+      "type": "array",
+      "description": "Array of social comments (supports flexible fields: content/text/body, likes/likeCount, author/username, postId, postTitle, createTime).",
+      "editor": "json",
+      "prefill": [
+        {
+          "id": "c_101",
+          "postId": "p_001",
+          "author": "sarah_ops",
+          "text": "Where can I buy or download this tool? Manual copy-paste from PDFs is so annoying and breaks every month!",
+          "likes": 48,
+          "createTime": "2026-12-18T09:15:00Z"
+        },
+        {
+          "id": "c_102",
+          "postId": "p_001",
+          "author": "dev_marco",
+          "text": "Does it work offline on Mac and export CSV/Excel without uploading private invoices to the cloud?",
+          "likes": 31,
+          "createTime": "2026-12-18T11:20:00Z"
+        },
+        {
+          "id": "c_103",
+          "postId": "p_002",
+          "author": "会计小林",
+          "text": "求链接！请问支持数电XML和PDF混合查重吗？之前手工核对重复报销差点被财务退单，太崩溃了",
+          "likes": 62,
+          "createTime": "2026-12-19T08:40:00Z"
+        }
+      ]
+    },
+    "datasetUrl": {
+      "title": "Optional Remote JSON Dataset URL",
+      "type": "string",
+      "description": "Optional public HTTPS URL returning a JSON array (e.g., an Apify Dataset items endpoint) of comments or posts. Merged with inline inputs.",
+      "editor": "textfield"
+    },
+    "customKeywords": {
+      "title": "Custom Pain-Point / Brand Keywords",
+      "type": "array",
+      "description": "Extra domain-specific terms to track alongside the built-in 5-cluster bilingual taxonomy (e.g., competitor names, missing features).",
+      "editor": "stringList",
+      "prefill": ["XML", "offline", "Mac", "refund", "pricing"]
+    },
+    "minIntentScore": {
+      "title": "Minimum Intent Score Filter (0-100)",
+      "type": "integer",
+      "description": "Only push comment lead rows with intentScore >= this threshold (set 0 to output all deduplicated comments).",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 0
+    },
+    "maxItems": {
+      "title": "Max Comments to Process",
+      "type": "integer",
+      "description": "Upper limit on comments analyzed in one run (controls execution cost under Pay-Per-Event pricing).",
+      "minimum": 1,
+      "maximum": 50000,
+      "default": 2000
+    },
+    "deduplicateComments": {
+      "title": "Deduplicate Identical Comments",
+      "type": "boolean",
+      "description": "Remove duplicate comment texts (case-insensitive) to prevent spam/bot inflation.",
+      "default": true
+    },
+    "enableLlmSynthesis": {
+      "sectionCaption": "Optional BYOK LLM Executive Synthesis",
+      "sectionDescription": "Leave disabled for 100% deterministic, zero-LLM-cost mining. When enabled, provide your own OpenAI-compatible API key (OpenAI, DeepSeek, OpenRouter, etc.). Your key is encrypted by Apify and never logged or stored in outputs.",
+      "title": "Enable BYOK LLM Commercial Synthesis",
+      "type": "boolean",
+      "description": "Call your configured OpenAI-compatible chat endpoint to synthesize Top 5 pain points, competitor gaps, and 3 content hook scripts from the top scored comments.",
+      "default": false
+    },
+    "llmApiKey": {
+      "title": "LLM API Key (Secret, BYOK)",
+      "type": "string",
+      "description": "Your own OpenAI / DeepSeek / OpenRouter API key. Encrypted by Apify; never stored in logs or output.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "llmBaseUrl": {
+      "title": "LLM API Base URL",
+      "type": "string",
+      "description": "OpenAI-compatible base URL (e.g., https://api.openai.com/v1 or https://api.deepseek.com/v1).",
+      "editor": "textfield",
+      "default": "https://api.openai.com/v1"
+    },
+    "llmModel": {
+      "title": "LLM Model Name",
+      "type": "string",
+      "description": "Model identifier supported by your chosen endpoint (e.g., gpt-4o-mini, deepseek-chat).",
+      "editor": "textfield",
+      "default": "gpt-4o-mini"
+    }
+  }
+}

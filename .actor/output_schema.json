@@ -1,0 +1,16 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Social Comment Pain-Point & Hook Miner Output",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Structured Pain-Point Leads & Hook Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "executiveSummary": {
+      "type": "string",
+      "title": "Executive Summary JSON (Key-Value Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/EXECUTIVE_SUMMARY"
+    }
+  }
+}

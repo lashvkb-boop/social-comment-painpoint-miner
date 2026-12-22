@@ -1,0 +1,98 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": "string",
+        "title": "Record Type",
+        "description": "One of: comment_lead, hook_pattern, painpoint_summary, ai_synthesis"
+      },
+      "nicheTopic": {
+        "type": "string",
+        "title": "Niche Topic"
+      },
+      "platform": {
+        "type": "string",
+        "title": "Platform"
+      },
+      "intentScore": {
+        "type": "integer",
+        "title": "Intent Score (0-100)"
+      },
+      "priorityTier": {
+        "type": "string",
+        "title": "Priority Tier"
+      },
+      "primaryCluster": {
+        "type": "string",
+        "title": "Primary Demand Cluster"
+      },
+      "matchedClusters": {
+        "type": "array",
+        "title": "Matched Clusters",
+        "items": { "type": "string" }
+      },
+      "matchedKeywords": {
+        "type": "array",
+        "title": "Matched Keywords",
+        "items": { "type": "string" }
+      },
+      "author": {
+        "type": "string",
+        "title": "Author"
+      },
+      "content": {
+        "type": "string",
+        "title": "Comment / Insight Text"
+      },
+      "likes": {
+        "type": "integer",
+        "title": "Likes"
+      },
+      "postId": {
+        "type": "string",
+        "title": "Source Post ID"
+      },
+      "createTime": {
+        "type": "string",
+        "title": "Timestamp"
+      }
+    },
+    "required": ["recordType", "nicheTopic"],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Pain-Point & Buyer Intent Overview",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "priorityTier",
+          "intentScore",
+          "primaryCluster",
+          "matchedKeywords",
+          "author",
+          "content",
+          "likes",
+          "platform"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": { "label": "Type", "format": "text" },
+          "priorityTier": { "label": "Priority", "format": "text" },
+          "intentScore": { "label": "Intent Score", "format": "number" },
+          "primaryCluster": { "label": "Primary Cluster", "format": "text" },
+          "matchedKeywords": { "label": "Matched Signals", "format": "array" },
+          "author": { "label": "Author", "format": "text" },
+          "content": { "label": "Comment / Finding", "format": "text" },
+          "likes": { "label": "Likes", "format": "number" },
+          "platform": { "label": "Platform", "format": "text" }
+        }
+      }
+    }
+  }
+}

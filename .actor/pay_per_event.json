@@ -1,0 +1,35 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "payoutMethod": "PayPal ($20 minimum payout threshold on Apify Store)",
+  "recommendedConsoleEvents": [
+    {
+      "eventName": "actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once per Actor run to cover container cold-start and setup.",
+      "suggestedPriceUsd": 0.005
+    },
+    {
+      "eventName": "comment-analyzed",
+      "title": "Comment Analyzed & Scored",
+      "description": "Charged per deduplicated comment analyzed and pushed to the output dataset ($1.50 per 1,000 comments).",
+      "suggestedPriceUsd": 0.0015
+    },
+    {
+      "eventName": "hook-report-generated",
+      "title": "Post Hook & Cluster Summary Generated",
+      "description": "Charged once when post hook pattern analysis and executive summary are produced.",
+      "suggestedPriceUsd": 0.01
+    },
+    {
+      "eventName": "llm-synthesis-completed",
+      "title": "BYOK LLM Commercial Brief Synthesized",
+      "description": "Charged once per run only when enableLlmSynthesis is true and structured synthesis succeeds.",
+      "suggestedPriceUsd": 0.02
+    }
+  ],
+  "notes": [
+    "Configure these exact event names in Apify Console -> Actor -> Publication -> Monetization -> Pay per event.",
+    "src/main.py invokes Actor.charge(event_name=..., count=...) using these exact event names and safely no-ops when run locally or on Free/unmonetized test runs."
+  ]
+}
